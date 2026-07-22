@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-forest: #14371f;
+    --color-ochre: #b8722f;
+    --color-cream: #faf7f1;
+    --color-charcoal: #22221e;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream font-body text-base text-charcoal antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-forest;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible focus ring for keyboard users on the cream background. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ochre ring-offset-2 ring-offset-cream;
+  }
+
+  ::selection {
+    @apply bg-forest text-cream;
+  }
+}
+
+@layer components {
+  /* Standard page gutter + max width. Used by every section wrapper. */
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Small uppercase label above a headline (the "eyebrow" in the copy doc). */
+  .eyebrow {
+    @apply font-body text-xs font-semibold uppercase tracking-[0.18em] text-ochre;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
